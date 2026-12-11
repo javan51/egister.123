@@ -1,0 +1,18 @@
+{
+  "name": "Attendance App",
+  "short_name": "Attendance App",
+  "description": "FGCK LWANDA Attendance App",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0c1b30",
+  "theme_color": "#204a86",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

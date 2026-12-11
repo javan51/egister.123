@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Attendance App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#204a86">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Attendance App">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen">
+    <form class="login-card" id="loginForm" onsubmit="event.preventDefault(); loginAdmin();">
+        <h2>Private Register Access</h2>
+        <p>Enter the admin email and password to open the register.</p>
+        <div id="loginMessage" class="login-message" aria-live="polite"></div>
+        <input id="adminUser" type="email" placeholder="Email address" autocomplete="username">
+        <input id="adminPassword" type="password" placeholder="Password" autocomplete="current-password">
+        <button id="loginAdminBtn" type="submit">🔐 Open Register</button>
+    </form>
+</div>
+
+<div class="app" id="appContent" hidden>
+
+<header>
+<img src="Three Colorful Student Project Dashboards.png" class="logo-pic" alt="FGCK LWANDA Logo" style="width:80px; height:80px;">
+<h1>FGCK LWANDA</h1>
+<h2>Compassion Child Attendance System</h2>
+<p class="intro-text">Use this register to record weekly attendance for each compassion child, save the register locally, and reload past sessions for review.</p>
+
+<div class="info">
+    <label>
+        Teacher / Leader
+        <input id="teacher" placeholder="Enter teacher or leader name">
+    </label>
+    <label>
+        Class / Group
+        <input id="className" placeholder="Enter class or group name">
+    </label>
+    <label>
+        Date
+        <input type="date" id="date">
+    </label>
+</div>
+
+<div class="admin-panel">
+    <h3>Admin Corner</h3>
+    <div id="adminStatus" class="admin-status admin-locked">Locked</div>
+    <div class="admin-form">
+        <button class="secondary-btn" onclick="logoutAdmin()">🔒 Lock</button>
+    </div>
+</div>
+
+<div class="save-online-panel">
+    <button id="installAppBtn" type="button" onclick="installApp()" hidden>📲 Install Attendance App</button>
+    <button data-admin-protected onclick="saveRegisterLocally()">💾 Save Register Locally</button>
+    <button data-admin-protected onclick="loadSavedRegisters()">📂 Load Saved Registers</button>
+</div>
+
+<div id="systemMessage" class="system-message" aria-live="polite"></div>
+</header>
+
+<div class="add-child">
+    <label>
+        Child Number
+        <input id="childNumber" placeholder="Compassion child number">
+    </label>
+    <label>
+        Child Name
+        <input id="childName" placeholder="Child full name">
+    </label>
+    <label>
+        Profile Photo
+        <input id="childPic" type="file" accept="image/*">
+        <img id="childPicPreview" class="child-pic-preview" src="" alt="Child photo preview" hidden>
+    </label>
+    <button onclick="addChild()">➕ Add Child</button>
+</div>
+
+<div class="search-box">
+<input id="searchInput" placeholder="Search Child Name or Number" onkeyup="searchChild()">
+<select id="filterStatus" onchange="filterStatus()">
+<option value="all">Show All</option>
+<option value="present">All Present</option>
+<option value="absent">All Absent</option>
+</select>
+</div>
+
+<h3>Attendance Register</h3>
+<table>
+<thead>
+<tr>
+<th>No</th>
+<th>Profile</th>
+<th>Child No</th>
+<th>Name</th>
+<th>Mon</th>
+<th>Tue</th>
+<th>Wed</th>
+<th>Thu</th>
+<th>Fri</th>
+<th>Sat</th>
+<th>Sun</th>
+<th>Remarks</th>
+<th>% Present</th>
+</tr>
+</thead>
+<tbody id="register"></tbody>
+</table>
+<div class="generate-children">
+    <input id="totalChildrenInput" type="number" placeholder="Total Children" min="1">
+    <input id="startNumberInput" type="number" placeholder="Start Number" value="1" min="1">
+    <button data-admin-protected onclick="generateChildren()">🧒 Generate Children</button>
+</div>
+<div class="stats">
+<p>Total Children: <span id="totalChildren">0</span></p>
+<p>Present: <span id="present">0</span></p>
+<p>Absent: <span id="absent">0</span></p>
+</div>
+
+<div class="save-panel">
+<h3>Saving Corner</h3>
+<button data-admin-protected onclick="saveRegister()">💾 Save Register</button>
+<button data-admin-protected onclick="clearRegister()">🗑 Clear Register</button>
+</div>
+<input type="file" id="csvInput" accept=".csv" />
+<button data-admin-protected onclick="importCSV()">📂 Import CSV</button>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</div>
+
+<script src="script.js?v=7"></script>
+</body>
+</html>
